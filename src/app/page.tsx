@@ -84,13 +84,9 @@ export default function Home() {
       if (result.error) {
         throw new Error(result.error);
       }
-
-      const lines = data.documentText.split("\n").filter((line) => line.trim() !== "");
       
       setArticleData({
         title: result.title || "Untitled Article",
-        authors: lines[1] && !lines[1].toLowerCase().startsWith('abstract') ? lines[1] : "Unknown Authors",
-        abstract: extractSection(data.documentText, 'abstract'),
         keywords: result.keywords || [],
         outline: result.outline || "",
         references: extractSection(data.documentText, 'references'),
@@ -124,56 +120,58 @@ export default function Home() {
         </div>
       </header>
       <main className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-8 p-4 md:p-8 items-start">
-        <Card className="w-full animate-in fade-in-50 sticky top-20">
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl">
-              Generate Your Article
-            </CardTitle>
-            <CardDescription>
-              Paste your plain text content below and let our AI structure
-              it for you.
-            </CardDescription>
-          </CardHeader>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
-              <CardContent>
-                <FormField
-                  control={form.control}
-                  name="documentText"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="sr-only">
-                        Document Text
-                      </FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Paste your document text here..."
-                          className="min-h-[400px] resize-y"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </CardContent>
-              <CardFooter>
-                <Button
-                  type="submit"
-                  disabled={isLoading}
-                  className="w-full sm:w-auto"
-                >
-                  {isLoading ? (
-                    <LoaderCircle className="animate-spin" />
-                  ) : (
-                    <Wand2 />
-                  )}
-                  Generate Article
-                </Button>
-              </CardFooter>
-            </form>
-          </Form>
-        </Card>
+        <div className="md:col-span-1">
+          <Card className="w-full animate-in fade-in-50 sticky top-20">
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl">
+                Generate Your Article
+              </CardTitle>
+              <CardDescription>
+                Paste your plain text content below and let our AI structure
+                it for you.
+              </CardDescription>
+            </CardHeader>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)}>
+                <CardContent>
+                  <FormField
+                    control={form.control}
+                    name="documentText"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="sr-only">
+                          Document Text
+                        </FormLabel>
+                        <FormControl>
+                          <Textarea
+                            placeholder="Paste your document text here..."
+                            className="min-h-[400px] resize-y"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </CardContent>
+                <CardFooter>
+                  <Button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full sm:w-auto"
+                  >
+                    {isLoading ? (
+                      <LoaderCircle className="animate-spin" />
+                    ) : (
+                      <Wand2 />
+                    )}
+                    Generate Article
+                  </Button>
+                </CardFooter>
+              </form>
+            </Form>
+          </Card>
+        </div>
         
         <div className="w-full md:col-span-2">
           {isLoading && <ArticleSkeleton />}

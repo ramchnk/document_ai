@@ -1,12 +1,9 @@
 import {
-  BookText,
   Download,
-  Heading1,
   Library,
   Newspaper,
   RotateCcw,
   Tags,
-  Users,
 } from "lucide-react";
 
 import { downloadFile } from "@/lib/utils";
@@ -15,17 +12,13 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { MarkdownRenderer } from "@/components/markdown-renderer";
-import { Separator } from "./ui/separator";
 
 export type ArticleData = {
   title: string;
-  authors: string;
-  abstract: string | null;
   keywords: string[];
   outline: string;
   references: string | null;
@@ -56,10 +49,6 @@ const SectionCard: React.FC<{
 export function ArticleDisplay({ data, onReset }: ArticleDisplayProps) {
   const handleDownload = () => {
     let markdownContent = `# ${data.title}\n\n`;
-    markdownContent += `**Authors:** ${data.authors}\n\n`;
-    if (data.abstract) {
-      markdownContent += `## Abstract\n\n${data.abstract}\n\n`;
-    }
     if (data.keywords.length > 0) {
       markdownContent += `**Keywords:** ${data.keywords.join(", ")}\n\n`;
     }
@@ -79,7 +68,6 @@ export function ArticleDisplay({ data, onReset }: ArticleDisplayProps) {
           <h2 className="font-headline text-2xl font-bold tracking-tight">
             {data.title}
           </h2>
-          <p className="text-muted-foreground">{data.authors}</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={onReset}>
@@ -92,11 +80,6 @@ export function ArticleDisplay({ data, onReset }: ArticleDisplayProps) {
       </div>
 
       <div className="grid gap-6">
-        {data.abstract && (
-          <SectionCard title="Abstract" icon={<BookText />}>
-            <p className="leading-relaxed">{data.abstract}</p>
-          </SectionCard>
-        )}
         {data.keywords.length > 0 && (
           <SectionCard title="Keywords" icon={<Tags />}>
             <div className="flex flex-wrap gap-2">
