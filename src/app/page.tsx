@@ -29,6 +29,7 @@ import { LoaderCircle, Wand2 } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ArticleDisplay, type ArticleData } from "@/components/article-display";
 import { ArticleSkeleton } from "@/components/article-skeleton";
+import { ArticleOutlineAccordion } from "@/components/article-outline-accordion";
 
 const FormSchema = z.object({
   documentText: z
@@ -120,7 +121,7 @@ export default function Home() {
         </div>
       </header>
       <main className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-8 p-4 md:p-8 items-start">
-        <div className="md:col-span-1">
+        <div className="md:col-span-1 flex flex-col gap-6">
           <Card className="w-full animate-in fade-in-50 sticky top-20">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">
@@ -171,6 +172,10 @@ export default function Home() {
               </form>
             </Form>
           </Card>
+
+          {articleData && (
+            <ArticleOutlineAccordion content={articleData.outline} />
+          )}
         </div>
         
         <div className="w-full md:col-span-2">
