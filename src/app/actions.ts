@@ -33,6 +33,9 @@ export async function generateArticleAction(
   } catch (error) {
     console.error("Error in generateArticleAction:", error);
     if (error instanceof Error) {
+      if (error.message.includes("503")) {
+        return { error: "The AI model is currently overloaded. Please try again in a few moments." };
+      }
       return { error: error.message };
     }
     return { error: "An unexpected error occurred while generating the article." };
