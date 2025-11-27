@@ -2,6 +2,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MarkdownRenderer } from './markdown-renderer';
 import { BookMarked } from 'lucide-react';
+import { ScrollArea } from './ui/scroll-area';
 
 export function ArticleOutlineDisplay({ content }: { content: string }) {
   if (!content) {
@@ -17,7 +18,9 @@ export function ArticleOutlineDisplay({ content }: { content: string }) {
             </CardTitle>
         </CardHeader>
         <CardContent>
-            <MarkdownRenderer content={content} isAccordionContent={true} />
+            <ScrollArea className="h-[calc(100vh-25rem)] pr-4">
+                <MarkdownRenderer content={content} isAccordionContent={true} />
+            </ScrollArea>
         </CardContent>
     </Card>
   );
