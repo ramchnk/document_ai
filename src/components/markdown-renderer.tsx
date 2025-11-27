@@ -46,7 +46,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         elements.push(<h2 key={index} className="font-headline text-3xl font-bold mt-10 mb-4 border-b pb-3">{processLine(trimmedLine, index)}</h2>);
     } else if (trimmedLine.startsWith('### ')) {
       flushList();
-      elements.push(<h4 key={index} className="font-headline text-xl font-semibold mt-6 mb-2 border-b pb-1">{processLine(trimmedLine.substring(4), index)}</h4>);
+      elements.push(<h4 key={index} className="font-headline text-xl font-bold mt-6 mb-2 border-b pb-1">{processLine(trimmedLine.substring(4), index)}</h4>);
     } else if (trimmedLine.startsWith('## ')) {
       flushList();
       elements.push(<h3 key={index} className="font-headline text-2xl font-semibold mt-8 mb-3 border-b pb-2">{processLine(trimmedLine.substring(3), index)}</h3>);
