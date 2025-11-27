@@ -172,10 +172,11 @@ export default function Home() {
               </form>
             </Form>
           </Card>
-
+          
           {articleData && (
             <ArticleOutlineAccordion content={articleData.outline} />
           )}
+
         </div>
         
         <div className="w-full md:col-span-2">
