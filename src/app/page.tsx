@@ -29,7 +29,7 @@ import { LoaderCircle, Wand2 } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ArticleDisplay, type ArticleData } from "@/components/article-display";
 import { ArticleSkeleton } from "@/components/article-skeleton";
-import { ArticleOutlineAccordion } from "@/components/article-outline-accordion";
+import { ArticleOutlineDisplay } from "@/components/article-outline-accordion";
 
 const FormSchema = z.object({
   documentText: z
@@ -174,7 +174,7 @@ export default function Home() {
           </Card>
           
           {articleData && (
-            <ArticleOutlineAccordion content={articleData.outline} />
+            <ArticleOutlineDisplay content={articleData.outline} />
           )}
 
         </div>
