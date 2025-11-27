@@ -37,9 +37,10 @@ const generateArticleOutlinePrompt = ai.definePrompt({
   name: 'generateArticleOutlinePrompt',
   input: {schema: GenerateArticleOutlineInputSchema},
   output: {schema: GenerateArticleOutlineOutputSchema},
-  prompt: `You are an expert article outline generator. Given a document, create a detailed article. 
-For each chapter, include sub-headers. 
-Under each sub-header, write a descriptive paragraph followed by a few key bullet points summarizing the main ideas. 
+  prompt: `You are an expert article outline generator. Given a document, create a detailed article outline.
+Start each main section with a numbered heading, like "1. Introduction", "2. Background", etc.
+For each chapter, include several sub-headers (using markdown '##' and '###').
+Under each sub-header, write a descriptive paragraph followed by a few key bullet points summarizing the main ideas.
 Ensure the output is a mix of well-structured paragraphs and bullet lists.
 
 Document:

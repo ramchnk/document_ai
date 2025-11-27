@@ -55,7 +55,7 @@ export function MarkdownRenderer({ content, isAccordionContent = false }: Markdo
     const trimmedLine = line.trim();
     const id = isAccordionContent ? undefined : slugify(trimmedLine);
 
-    if (trimmedLine.toLowerCase().startsWith('chapter')) {
+    if (trimmedLine.toLowerCase().startsWith('chapter') || /^\d+\.\s/.test(trimmedLine)) {
         flushList();
         const headingText = trimmedLine;
         elements.push(<h2 id={id} key={index} className="font-headline text-3xl font-bold mt-10 mb-4 border-b pb-3 scroll-mt-24">{processLine(headingText, index)}</h2>);

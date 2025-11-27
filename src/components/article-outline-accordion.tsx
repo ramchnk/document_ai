@@ -21,7 +21,7 @@ const parseOutline = (content: string): Chapter[] => {
 
   lines.forEach((line) => {
     const trimmedLine = line.trim();
-    if (trimmedLine.toLowerCase().startsWith('chapter')) {
+    if (trimmedLine.toLowerCase().startsWith('chapter') || /^\d+\.\s/.test(trimmedLine)) {
       if (currentChapter) {
         chapters.push(currentChapter);
       }
