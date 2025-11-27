@@ -2,7 +2,6 @@ import {
   Download,
   Library,
   Newspaper,
-  RotateCcw,
   Tags,
 } from "lucide-react";
 
@@ -70,9 +69,6 @@ export function ArticleDisplay({ data, onReset }: ArticleDisplayProps) {
           </h2>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={onReset}>
-            <RotateCcw /> New Article
-          </Button>
           <Button onClick={handleDownload} variant="accent">
             <Download /> Download
           </Button>
