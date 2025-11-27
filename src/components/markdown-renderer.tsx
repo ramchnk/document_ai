@@ -4,6 +4,17 @@ type MarkdownRendererProps = {
   content: string;
 };
 
+const slugify = (text: string) => {
+  return text
+    .toString()
+    .toLowerCase()
+    .replace(/\s+/g, '-') // Replace spaces with -
+    .replace(/[^\w\-]+/g, '') // Remove all non-word chars
+    .replace(/\-\-+/g, '-') // Replace multiple - with single -
+    .replace(/^-+/, '') // Trim - from start of text
+    .replace(/-+$/, ''); // Trim - from end of text
+};
+
 const processLine = (line: string, key: number) => {
   const parts = line.split(/(\*\*.*?\*\*|\*.*?\*)/g);
   return (
@@ -43,16 +54,20 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     const trimmedLine = line.trim();
     if (trimmedLine.toLowerCase().startsWith('chapter')) {
         flushList();
-        elements.push(<h2 key={index} className="font-headline text-3xl font-bold mt-10 mb-4 border-b pb-3">{processLine(trimmedLine, index)}</h2>);
+        const headingText = trimmedLine;
+        elements.push(<h2 id={slugify(headingText)} key={index} className="font-headline text-3xl font-bold mt-10 mb-4 border-b pb-3 scroll-mt-24">{processLine(headingText, index)}</h2>);
     } else if (trimmedLine.startsWith('### ')) {
       flushList();
-      elements.push(<h4 key={index} className="font-headline text-xl font-bold mt-6 mb-2 border-b pb-1">{processLine(trimmedLine.substring(4), index)}</h4>);
+      const headingText = trimmedLine.substring(4);
+      elements.push(<h4 id={slugify(headingText)} key={index} className="font-headline text-xl font-bold mt-6 mb-2 border-b pb-1 scroll-mt-24">{processLine(headingText, index)}</h4>);
     } else if (trimmedLine.startsWith('## ')) {
       flushList();
-      elements.push(<h3 key={index} className="font-headline text-2xl font-semibold mt-8 mb-3 border-b pb-2">{processLine(trimmedLine.substring(3), index)}</h3>);
+      const headingText = trimmedLine.substring(3);
+      elements.push(<h3 id={slugify(headingText)} key={index} className="font-headline text-2xl font-semibold mt-8 mb-3 border-b pb-2 scroll-mt-24">{processLine(headingText, index)}</h3>);
     } else if (trimmedLine.startsWith('# ')) {
       flushList();
-      elements.push(<h2 key={index} className="font-headline text-3xl font-bold mt-10 mb-4 border-b pb-3">{processLine(trimmedLine.substring(2), index)}</h2>);
+      const headingText = trimmedLine.substring(2);
+      elements.push(<h2 id={slugify(headingText)} key={index} className="font-headline text-3xl font-bold mt-10 mb-4 border-b pb-3 scroll-mt-24">{processLine(headingText, index)}</h2>);
     } else if (trimmedLine.startsWith('* ') || trimmedLine.startsWith('- ')) {
       listItems.push(trimmedLine.substring(2));
     } else if (trimmedLine === '') {
