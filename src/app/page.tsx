@@ -123,62 +123,67 @@ export default function Home() {
           </h1>
         </div>
       </header>
-      <main className="flex flex-1 flex-col items-center gap-4 p-4 md:gap-8 md:p-8">
-        <div className="w-full max-w-4xl">
-          {articleData ? (
-            <ArticleDisplay data={articleData} onReset={handleReset} />
-          ) : isLoading ? (
-            <ArticleSkeleton />
-          ) : (
-            <Card className="w-full animate-in fade-in-50">
-              <CardHeader>
-                <CardTitle className="font-headline text-2xl">
-                  Generate Your Article
-                </CardTitle>
-                <CardDescription>
-                  Paste your plain text content below and let our AI structure
-                  it for you.
-                </CardDescription>
-              </CardHeader>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)}>
-                  <CardContent>
-                    <FormField
-                      control={form.control}
-                      name="documentText"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="sr-only">
-                            Document Text
-                          </FormLabel>
-                          <FormControl>
-                            <Textarea
-                              placeholder="Paste your document text here..."
-                              className="min-h-[400px] resize-y"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </CardContent>
-                  <CardFooter>
-                    <Button
-                      type="submit"
-                      disabled={isLoading}
-                      className="w-full sm:w-auto"
-                    >
-                      {isLoading ? (
-                        <LoaderCircle className="animate-spin" />
-                      ) : (
-                        <Wand2 />
-                      )}
-                      Generate Article
-                    </Button>
-                  </CardFooter>
-                </form>
-              </Form>
+      <main className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 p-4 md:p-8 items-start">
+        <Card className="w-full animate-in fade-in-50 sticky top-20">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl">
+              Generate Your Article
+            </CardTitle>
+            <CardDescription>
+              Paste your plain text content below and let our AI structure
+              it for you.
+            </CardDescription>
+          </CardHeader>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
+              <CardContent>
+                <FormField
+                  control={form.control}
+                  name="documentText"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="sr-only">
+                        Document Text
+                      </FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Paste your document text here..."
+                          className="min-h-[400px] resize-y"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </CardContent>
+              <CardFooter>
+                <Button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full sm:w-auto"
+                >
+                  {isLoading ? (
+                    <LoaderCircle className="animate-spin" />
+                  ) : (
+                    <Wand2 />
+                  )}
+                  Generate Article
+                </Button>
+              </CardFooter>
+            </form>
+          </Form>
+        </Card>
+        
+        <div className="w-full">
+          {isLoading && <ArticleSkeleton />}
+          {articleData && <ArticleDisplay data={articleData} onReset={handleReset} />}
+          {!isLoading && !articleData && (
+             <Card className="w-full h-[400px] flex items-center justify-center bg-muted/20 border-dashed">
+                <div className="text-center text-muted-foreground">
+                    <Wand2 className="mx-auto h-12 w-12" />
+                    <p className="mt-4">Your generated article will appear here.</p>
+                </div>
             </Card>
           )}
         </div>
