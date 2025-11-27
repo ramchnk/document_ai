@@ -18,7 +18,7 @@ export function ArticleOutlineDisplay({ content }: { content: string }) {
             </CardTitle>
         </CardHeader>
         <CardContent>
-            <ScrollArea className="h-[calc(100vh-20rem)] pr-4">
+            <ScrollArea className="h-[calc(100vh-10rem)] pr-4">
                 <MarkdownRenderer content={content} isAccordionContent={true} />
             </ScrollArea>
         </CardContent>
