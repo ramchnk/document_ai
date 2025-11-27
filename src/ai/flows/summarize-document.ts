@@ -44,8 +44,8 @@ const summarizeSectionPrompt = ai.definePrompt({
 
 Follow these instructions precisely:
 1.  Identify the main heading or topic of this section.
-2.  Under the heading, extract the most important sentences from the text that summarize the core ideas.
-3.  Identify and list key takeaways or supporting details as a bulleted list.
+2.  Under the heading, extract only the most important sentences from the text that summarize the core ideas. Be very selective.
+3.  Identify and list key takeaways or supporting details as a concise bulleted list.
 4.  **Crucially, you MUST use the exact wording from the provided text. DO NOT rewrite, rephrase, or generate new content.** Your job is to extract, not to create.
 5.  Format your output using Markdown (e.g., '## Heading', '- Bullet point').
 
@@ -68,17 +68,23 @@ const summarizeDocumentFlow = ai.defineFlow(
     for (const section of sections) {
       if (section.trim().length < 50) continue; // Skip very short sections
 
-      const {output} = await summarizeSectionPrompt({
-        sectionContent: section,
-      });
+      try {
+        const {output} = await summarizeSectionPrompt({
+          sectionContent: section,
+        });
 
-      if (output) {
-        fullSummary += output + '\n\n';
+        if (output) {
+          fullSummary += output + '\n\n';
+        }
+      } catch (e) {
+        // If a single section fails, log it and continue.
+        console.error(`Failed to summarize section: ${e}`);
+        continue;
       }
     }
 
     if (!fullSummary) {
-      // Fallback for documents without clear sections
+      // Fallback for documents without clear sections or if all sections fail
       const {output} = await summarizeSectionPrompt({
         sectionContent: input.documentText,
       });
