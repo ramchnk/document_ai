@@ -59,7 +59,7 @@ export function ArticleIndex({ content }: ArticleIndexProps) {
   };
 
   return (
-    <Card>
+    <Card className="animate-in fade-in-50 sticky top-20">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 font-headline text-xl">
           <List className="h-5 w-5" />

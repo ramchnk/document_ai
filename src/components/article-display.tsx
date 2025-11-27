@@ -16,7 +16,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { MarkdownRenderer } from "@/components/markdown-renderer";
-import { ArticleIndex } from "./article-index";
 
 export type ArticleData = {
   title: string;
@@ -80,31 +79,26 @@ export function ArticleDisplay({ data, onReset }: ArticleDisplayProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
-        <div className="lg:col-span-3 space-y-6">
-          {data.keywords.length > 0 && (
-            <SectionCard title="Keywords" icon={<Tags />}>
-              <div className="flex flex-wrap gap-2">
-                {data.keywords.map((keyword, index) => (
-                  <Badge key={index} variant="secondary">
-                    {keyword}
-                  </Badge>
-                ))}
-              </div>
-            </SectionCard>
-          )}
-          <SectionCard title="Content" icon={<Newspaper />} className="overflow-hidden">
-            <MarkdownRenderer content={data.outline} />
+      <div className="space-y-6">
+        {data.keywords.length > 0 && (
+          <SectionCard title="Keywords" icon={<Tags />}>
+            <div className="flex flex-wrap gap-2">
+              {data.keywords.map((keyword, index) => (
+                <Badge key={index} variant="secondary">
+                  {keyword}
+                </Badge>
+              ))}
+            </div>
           </SectionCard>
-          {data.references && (
-            <SectionCard title="References" icon={<Library />}>
-              <MarkdownRenderer content={data.references} />
-            </SectionCard>
-          )}
-        </div>
-        <div className="lg:col-span-1 sticky top-20">
-          <ArticleIndex content={data.outline} />
-        </div>
+        )}
+        <SectionCard title="Content" icon={<Newspaper />} className="overflow-hidden">
+          <MarkdownRenderer content={data.outline} />
+        </SectionCard>
+        {data.references && (
+          <SectionCard title="References" icon={<Library />}>
+            <MarkdownRenderer content={data.references} />
+          </SectionCard>
+        )}
       </div>
     </div>
   );
