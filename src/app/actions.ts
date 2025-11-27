@@ -1,4 +1,3 @@
-
 "use server";
 
 import { generateArticleOutline } from "@/ai/flows/generate-article-outline";
