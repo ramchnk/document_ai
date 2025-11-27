@@ -88,7 +88,7 @@ export default function Home() {
       const lines = data.documentText.split("\n").filter((line) => line.trim() !== "");
       
       setArticleData({
-        title: lines[0] || "Untitled Article",
+        title: result.title || "Untitled Article",
         authors: lines[1] && !lines[1].toLowerCase().startsWith('abstract') ? lines[1] : "Unknown Authors",
         abstract: extractSection(data.documentText, 'abstract'),
         keywords: result.keywords || [],

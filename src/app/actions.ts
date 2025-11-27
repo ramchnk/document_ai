@@ -3,8 +3,10 @@
 
 import { generateArticleOutline } from "@/ai/flows/generate-article-outline";
 import { identifyKeywords } from "@/ai/flows/identify-keywords";
+import { generateArticleTitle } from "@/ai/flows/generate-article-title";
 
 type ActionResult = {
+  title?: string;
   outline?: string;
   keywords?: string[];
   error?: string;
@@ -18,12 +20,14 @@ export async function generateArticleAction(
   }
 
   try {
-    const [outlineResult, keywordsResult] = await Promise.all([
+    const [titleResult, outlineResult, keywordsResult] = await Promise.all([
+      generateArticleTitle({ documentText }),
       generateArticleOutline({ documentText }),
       identifyKeywords(documentText),
     ]);
 
     return {
+      title: titleResult.title,
       outline: outlineResult.outline,
       keywords: keywordsResult,
     };
