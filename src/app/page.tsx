@@ -122,7 +122,7 @@ export default function Home() {
       </header>
       <main className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-8 p-4 md:p-8 items-start">
         <div className="md:col-span-1 flex flex-col gap-6">
-          <Card className="w-full animate-in fade-in-50 sticky top-20">
+          <Card className="w-full animate-in fade-in-50">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">
                 Generate Your Article
