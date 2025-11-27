@@ -123,7 +123,7 @@ export default function Home() {
           </h1>
         </div>
       </header>
-      <main className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 p-4 md:p-8 items-start">
+      <main className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-8 p-4 md:p-8 items-start">
         <Card className="w-full animate-in fade-in-50 sticky top-20">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">
@@ -175,7 +175,7 @@ export default function Home() {
           </Form>
         </Card>
         
-        <div className="w-full">
+        <div className="w-full md:col-span-2">
           {isLoading && <ArticleSkeleton />}
           {articleData && <ArticleDisplay data={articleData} onReset={handleReset} />}
           {!isLoading && !articleData && (
