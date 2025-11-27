@@ -20,16 +20,15 @@ export async function generateArticleAction(
   }
 
   try {
-    // Use the new summarization flow for the outline
     const [titleResult, outlineResult, keywordsResult] = await Promise.all([
       generateArticleTitle({ documentText }),
-      summarizeDocument({ documentText }), 
+      generateArticleOutline({ documentText }), 
       identifyKeywords(documentText),
     ]);
 
     return {
       title: titleResult.title,
-      outline: outlineResult.summary, // The output is now a summary
+      outline: outlineResult.outline,
       keywords: keywordsResult,
     };
   } catch (error) {
