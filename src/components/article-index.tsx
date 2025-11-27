@@ -1,6 +1,7 @@
 import React from 'react';
 import { List } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { ScrollArea } from './ui/scroll-area';
 
 type ArticleIndexProps = {
   content: string;
@@ -30,7 +31,7 @@ export function ArticleIndex({ content }: ArticleIndexProps) {
 
     lines.forEach((line) => {
       const trimmedLine = line.trim();
-      if (trimmedLine.toLowerCase().startsWith('chapter')) {
+      if (trimmedLine.toLowerCase().startsWith('chapter') || /^\d+\.\s/.test(trimmedLine)) {
         const text = trimmedLine;
         extractedHeadings.push({ level: 1, text, id: slugify(text) });
       } else if (trimmedLine.startsWith('## ')) {
@@ -66,19 +67,21 @@ export function ArticleIndex({ content }: ArticleIndexProps) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <ul className="space-y-2">
-          {headings.map(({ level, text, id }, index) => (
-            <li key={index} style={{ marginLeft: `${(level - 1) * 1}rem` }}>
-              <a
-                href={`#${id}`}
-                onClick={(e) => handleLinkClick(e, id)}
-                className="text-sm text-muted-foreground hover:text-foreground hover:underline transition-colors"
-              >
-                {text}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <ScrollArea className="h-[calc(100vh-20rem)]">
+            <ul className="space-y-2 pr-4">
+            {headings.map(({ level, text, id }, index) => (
+                <li key={index} style={{ marginLeft: `${(level - 1) * 1}rem` }}>
+                <a
+                    href={`#${id}`}
+                    onClick={(e) => handleLinkClick(e, id)}
+                    className="text-sm text-muted-foreground hover:text-foreground hover:underline transition-colors"
+                >
+                    {text}
+                </a>
+                </li>
+            ))}
+            </ul>
+        </ScrollArea>
       </CardContent>
     </Card>
   );
